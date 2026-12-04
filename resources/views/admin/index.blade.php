@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>実習一覧</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+</head>
+
+<body>
+   
+
+    <div class="d-flex mt-1 mb-5">
+         <h1 class="ms-2">実習一覧</h1>
+        <a href="{{ route('index') }}" class="btn btn-light border ms-auto me-3">ゲスト</a>
+    </div>
+
+    @forelse($practicalTrainings as $practicalTraining)
+        <div class="d-flex justify-content-center mb-3">
+            <div class="card text-center" style="width:20rem;">
+                <div class="card-body">
+                    <h5 class="card-title">{{ $practicalTraining->title }}</h5>
+                    <p class="card-text mb-0">募集期間</p>
+                    <p class="card-text">{{ $practicalTraining->application_start_date?->format('Y年m月d日') }} ~ {{ $practicalTraining->application_end_date?->format('Y年m月d日') }}まで</p>
+                    <p class="card-text mb-0">実習日</p>
+                    <p class="card-text">{{ $practicalTraining->practical_trainings_start_date?->format('Y年m月d日') }} ~ {{ $practicalTraining->practical_trainings_end_date?->format('Y年m月d日') }}まで</p>
+                </div>
+            </div>
+        </div>
+    @empty
+        <div class="text-center">
+            <p>現在登録している実習はありません。</p>
+        </div>
+    @endforelse
+</body>
+</html>

@@ -7,7 +7,10 @@
 </head>
 
 <body>
-    <h1 class="ms-2 mb-3">実習の登録</h1>
+    <div class="d-flex mb-5">
+         <h1 class="ms-2">実習の登録</h1>
+        <a href="{{ route('index') }}" class="btn btn-light border ms-auto me-3">ゲスト</a>
+    </div>
 
     <form action="{{ route('admin.store') }}" method="POST">
         @csrf

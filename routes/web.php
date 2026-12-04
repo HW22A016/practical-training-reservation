@@ -10,8 +10,12 @@ use App\Http\Controllers\AdminController;
 
 Route::get('/', [GuestController::class, 'index'])->name('index');
 
-Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('dashboard');
+Route::get('/calendar/{practicalTraining}', [GuestController::class, 'calendar'])->name('calendar');
+
+Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
 
 Route::get('/admin/create', [AdminController::class, 'create'])->name('create');
 
 Route::post('/admin/store', [AdminController::class, 'store'])->name('admin.store');
+
+Route::get('/admin/index', [AdminController::class, 'index'])->name('admin.index');

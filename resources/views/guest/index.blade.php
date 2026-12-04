@@ -9,20 +9,22 @@
 <body>
    
 
-    <div class="d-flex mb-5">
+    <div class="d-flex mt-1 mb-5">
          <h1 class="ms-2">実習一覧</h1>
         <a href="{{ route('dashboard') }}" class="btn btn-light border ms-auto me-3">管理者</a>
     </div>
 
     @forelse($practicalTrainings as $practicalTraining)
-        <div class="d-flex justify-content-center">
-            <div class="card text-center" style="width:18rem;">
+        <div class="d-flex justify-content-center mb-3">
+            <a href="{{ route('calendar', $practicalTraining) }}" class="card text-center text-decoration-none" style="width:20rem;">
                 <div class="card-body">
                     <h5 class="card-title">{{ $practicalTraining->title }}</h5>
-                    <p class="card-text mb-0">募集期間: ~ まで</p>
-                    <p class="card-text">実習日: ~ まで</p>
+                    <p class="card-text mb-0">募集期間</p>
+                    <p class="card-text">{{ $practicalTraining->application_start_date?->format('Y年m月d日') }} ~ {{ $practicalTraining->application_end_date?->format('Y年m月d日') }}まで</p>
+                    <p class="card-text mb-0">実習日</p>
+                    <p class="card-text">{{ $practicalTraining->practical_trainings_start_date?->format('Y年m月d日') }} ~ {{ $practicalTraining->practical_trainings_end_date?->format('Y年m月d日') }}まで</p>
                 </div>
-            </div>
+            </a>
         </div>
     @empty
         <div class="text-center">

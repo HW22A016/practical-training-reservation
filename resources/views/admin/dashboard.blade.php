@@ -20,7 +20,7 @@
     </div>
 
     <div>
-        <a class="btn btn-light border mb-3">実習一覧</a>
+        <a href="{{ route('admin.index') }}" class="btn btn-light border mb-3">実習一覧</a>
     </div>
 </body>
 

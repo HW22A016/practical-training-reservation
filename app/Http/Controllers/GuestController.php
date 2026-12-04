@@ -9,7 +9,14 @@ class GuestController extends Controller
 {
     public function index()
     {
-        $practicalTrainings = PracticalTraining::all();
+        // "Y-m-d"で出力される
+        $today = now()->toDateString();
+        $practicalTrainings = PracticalTraining::query()->whereDate('application_start_date', '<=', $today)->whereDate('application_end_date', '>=', $today)->get();
         return view('guest.index', compact('practicalTrainings'));
+    }
+
+    public function calendar(PracticalTraining $practicalTraining)
+    {
+        return view('guest.calendar', compact('practicalTraining'));
     }
 }
