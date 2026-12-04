@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\PracticalTraining;
 use App\Http\Requests\StorePracticalTrainingRequest;
 
 class adminController extends Controller
@@ -20,6 +21,8 @@ class adminController extends Controller
     public function store(StorePracticalTrainingRequest $request)
     {
         $validated = $request->validated();
-        dd($validated);
+        // dd($validated);
+        PracticalTraining::create($validated);
+        return redirect('/');
     }
 }

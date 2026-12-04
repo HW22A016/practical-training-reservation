@@ -28,6 +28,10 @@
                 <label for="number_of_participants">人数</label>
                 <input type="number"  id="number_of_participants" name="number_of_participants" style="min-width: 150px; width:50%;" class="form-control @error('number_of_participants') is-invalid @enderror" value="{{ old('number_of_people') }}">
             </div>
+
+            @error('number_of_participants')
+                <div class="text-danger mt-1">{{ $message }}</div>
+            @enderror
         </div>
 
         <div class="mb-3">
@@ -38,6 +42,14 @@
                 <input type="date" name="application_end_date" style="min-width: 150px; width:25%;" class="form-control @error('application_end_date') is-invalid @enderror" value="{{ old('application_end_date') }}">
                 <span>まで</span>
             </div>
+
+            @error('application_start_date')
+                <div class="text-danger mt-1">{{ $message }}</div>
+            @enderror
+
+            @error('application_end_date')
+                <div class="text-danger mt-1">{{ $message }}</div>
+            @enderror
         </div>
 
         <div class="mb-3">
@@ -48,6 +60,14 @@
                 <input type="date" name="practical_trainings_end_date" style="min-width: 150px; width:25%;" class="form-control @error('practical_trainings_end_date') is-invalid @enderror" value="{{ old('practical_trainings_end_date') }}">
                 <span>まで</span>
             </div>
+
+            @error('practical_trainings_start_date')
+                <div class="text-danger mt-1">{{ $message }}</div>
+            @enderror
+
+            @error('practical_trainings_end_date')
+                <div class="text-danger mt-1">{{ $message }}</div>
+            @enderror
         </div>
 
         <button type="submit" class="btn btn-primary">登録</button>
