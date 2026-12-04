@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>実習の登録</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+</head>
+
+<body>
+    <h1 class="ms-2 mb-3">実習の登録</h1>
+
+    <form action="{{ route('admin.store') }}" method="POST">
+        @csrf
+
+        <div class="mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <label for="title">タイトル:</label>
+                <input type="text" id="title" name="title" style="min-width: 150px; width:50%;" class="form-control @error('title') is-invalid @enderror" value="{{ old('title') }}">
+            </div>
+
+            @error('title')
+                <div class="text-danger mt-1">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <label for="number_of_participants">人数</label>
+                <input type="number"  id="number_of_participants" name="number_of_participants" style="min-width: 150px; width:50%;" class="form-control @error('number_of_participants') is-invalid @enderror" value="{{ old('number_of_people') }}">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <label>募集期間:</label>
+                <input type="date" name="application_start_date" style="min-width: 150px; width:25%;" class="form-control @error('application_start_date') is-invalid @enderror" value="{{ old('application_start_date') }}">
+                <span>～</span>
+                <input type="date" name="application_end_date" style="min-width: 150px; width:25%;" class="form-control @error('application_end_date') is-invalid @enderror" value="{{ old('application_end_date') }}">
+                <span>まで</span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <label>実習期間:</label>
+                <input type="date" name="practical_trainings_start_date" style="min-width: 150px; width:25%;" class="form-control @error('practical_trainings_start_date') is-invalid @enderror" value="{{ old('practical_trainings_start_date') }}">
+                <span>～</span>
+                <input type="date" name="practical_trainings_end_date" style="min-width: 150px; width:25%;" class="form-control @error('practical_trainings_end_date') is-invalid @enderror" value="{{ old('practical_trainings_end_date') }}">
+                <span>まで</span>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">登録</button>
+    </form>
+</body>
+
+</html>

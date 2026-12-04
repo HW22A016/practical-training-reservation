@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>管理者画面</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+</head>
+
+<body>
+    <div class="d-flex mb-5">
+         <h1 class="ms-2">管理者画面</h1>
+        <a href="{{ route('index') }}" class="btn btn-light border ms-auto me-3">ゲスト</a>
+    </div>
+    <div>
+        <a href="{{ route('create') }}" class="btn btn-light border mb-3">実習の登録</a>
+    </div>
+
+    <div>
+        <a class="btn btn-light border mb-3">カレンダー</a>
+    </div>
+
+    <div>
+        <a class="btn btn-light border mb-3">実習一覧</a>
+    </div>
+</body>
+
+</html>
