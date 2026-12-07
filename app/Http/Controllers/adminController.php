@@ -27,8 +27,12 @@ class adminController extends Controller
     public function store(StorePracticalTrainingRequest $request)
     {
         $validated = $request->validated();
-        // dd($validated);
         PracticalTraining::create($validated);
         return redirect('/');
+    }
+
+    public function calendar()
+    {
+        return view('admin.calendar');
     }
 }

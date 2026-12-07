@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PracticalTraining extends Model
 {
@@ -22,7 +23,7 @@ class PracticalTraining extends Model
         'practical_trainings_end_date' => 'date',
     ];
 
-    public function trainingDates(): HasMany
+    public function PracticalTrainingDate(): HasMany
     {
         return $this->hasMany(PracticalTrainingDate::class);
     }

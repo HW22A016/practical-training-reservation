@@ -12,10 +12,16 @@ Route::get('/', [GuestController::class, 'index'])->name('index');
 
 Route::get('/calendar/{practicalTraining}', [GuestController::class, 'calendar'])->name('calendar');
 
-Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
+Route::get('/create/{practicalTraining}', [GuestController::class, 'create'])->name('create');
 
-Route::get('/admin/create', [AdminController::class, 'create'])->name('create');
+Route::post('/store/{practicalTraining}', [GuestController::class, 'store'])->name('store');
+
+Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+
+Route::get('/admin/create', [AdminController::class, 'create'])->name('admin.create');
 
 Route::post('/admin/store', [AdminController::class, 'store'])->name('admin.store');
+
+Route::get('/admin/calendar', [GuestController::class, 'calendar'])->name('admin.calendar');
 
 Route::get('/admin/index', [AdminController::class, 'index'])->name('admin.index');

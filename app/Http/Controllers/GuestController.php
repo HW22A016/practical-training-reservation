@@ -3,7 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\PracticalTraining;
+use App\Models\Participant;
+use App\Models\PracticalTrainingDate;
+use Carbon\Carbon;
+use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreparticipantsRequest;
 
 class GuestController extends Controller
 {
@@ -15,8 +20,123 @@ class GuestController extends Controller
         return view('guest.index', compact('practicalTrainings'));
     }
 
+    public function create(PracticalTraining $practicalTraining)
+    {
+        // 紐づく関連データを読み込む
+        $practicalTraining->load('PracticalTrainingDate.participant');
+
+        // 日付ごとの配列を作成
+        $groupedDates = $practicalTraining->PracticalTrainingDate->groupBy(function ($item) {
+            return Carbon::parse($item->training_date)->format('Y-m-d');
+        });
+
+        // 開始日～終了日までの期間の配列を作成
+        $period = CarbonPeriod::create($practicalTraining->practical_trainings_start_date, $practicalTraining->practical_trainings_end_date);
+
+        // 定員数を取得
+        $limitPeople = $practicalTraining->number_of_participants;
+        
+        $free = [];
+
+        foreach($period as $date)
+        {
+            $dateStr = $date->format('Y-m-d');
+
+            // groupedDatesから指定した日付のデータを取り出す、なかったら空のコレクション
+            $records = $groupedDates->get($dateStr, collect());
+
+            $reserved = $records->filter(fn ($r) => $r->participant !== null);
+
+            // 名前だけの配列を作成
+            $names = $reserved->pluck('participant.name')->filter()->values()->all();
+
+            $numPeople = count($names);
+
+            if($numPeople <= $limitPeople)
+            {
+                $free[] = [
+                    'date' => $dateStr,
+                    'names' => $names,
+                ];
+            }
+        }
+
+        return view('guest.create', compact('practicalTraining', 'free'));
+    }
+
+    public function store(PracticalTraining $practicalTraining, StoreparticipantsRequest $request)
+    {
+        $validated = $request->validated();
+        
+        $participant = Participant::create([
+            'name' => $validated['name'],
+        ]);
+
+        foreach($validated['dates'] as $dateStr)
+        {
+            PracticalTrainingDate::create([
+                'practical_training_id' => $practicalTraining->id,
+                'participant_id' => $participant->id,
+                'training_date' => $dateStr,
+            ]);
+        }
+
+        return redirect()->route('calendar', $practicalTraining);
+    }
+
+    // ルートモデルバインディング
+    // findOrFail($id)をLaravelが裏側で自動で行う
     public function calendar(PracticalTraining $practicalTraining)
     {
-        return view('guest.calendar', compact('practicalTraining'));
+        // 紐づく関連データを読み込む
+        $practicalTraining->load('PracticalTrainingDate.participant');
+
+        // 日付ごとの配列を作成
+        $groupedDates = $practicalTraining->PracticalTrainingDate->groupBy(function ($item) {
+            return Carbon::parse($item->training_date)->format('Y-m-d');
+        });
+
+        // 開始日～終了日までの期間の配列を作成
+        $period = CarbonPeriod::create($practicalTraining->practical_trainings_start_date, $practicalTraining->practical_trainings_end_date);
+        $events = [];
+
+        // 定員数を取得
+        $limitPeople = $practicalTraining->number_of_participants;
+
+        foreach($period as $date)
+        {
+            $dateStr = $date->format('Y-m-d');
+
+            // groupedDatesから指定した日付のデータを取り出す、なかったら空のコレクション
+            $records = $groupedDates->get($dateStr, collect());
+            
+            $reserved = $records->filter(fn ($r) => $r->participant !== null);
+
+            // 名前だけの配列を作成
+            $names = $reserved->pluck('participant.name')->filter()->values()->all();
+
+            $numPeople = count($names);
+
+            if($limitPeople <= $numPeople)
+            {
+                $message = "満員";
+            }
+            else
+            {
+                $remainingPeople = $limitPeople - $numPeople;
+                $message = "残り" . $remainingPeople . "名";
+            }            
+
+            $events[] = [
+                'start' => $dateStr,
+                'extendedProps' => [
+                    'names' => $names,
+                    'message' => $message,
+
+                ],
+            ];
+        }
+
+        return view('guest.calendar', compact('practicalTraining', 'events'));
     }
 }

@@ -7,16 +7,17 @@
 </head>
 
 <body>
-    <div class="d-flex mb-5">
+    <x-navbar />
+    <div class="d-flex align-items-center mt-1 mb-5">
          <h1 class="ms-2">管理者画面</h1>
         <a href="{{ route('index') }}" class="btn btn-light border ms-auto me-3">ゲスト</a>
     </div>
     <div>
-        <a href="{{ route('create') }}" class="btn btn-light border mb-3">実習の登録</a>
+        <a href="{{ route('admin.create') }}" class="btn btn-light border mb-3">実習の登録</a>
     </div>
 
     <div>
-        <a class="btn btn-light border mb-3">カレンダー</a>
+        <a href="{{ route('admin.calendar') }}" class="btn btn-light border mb-3">カレンダー</a>
     </div>
 
     <div>

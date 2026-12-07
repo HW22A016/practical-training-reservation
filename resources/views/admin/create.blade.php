@@ -7,7 +7,8 @@
 </head>
 
 <body>
-    <div class="d-flex mb-5">
+    <x-navbar />
+    <div class="d-flex align-items-center mt-1 mb-5">
          <h1 class="ms-2">実習の登録</h1>
         <a href="{{ route('index') }}" class="btn btn-light border ms-auto me-3">ゲスト</a>
     </div>
@@ -28,7 +29,7 @@
 
         <div class="mb-3">
             <div class="d-flex align-items-center gap-2">
-                <label for="number_of_participants">人数</label>
+                <label for="number_of_participants">人数:</label>
                 <input type="number"  id="number_of_participants" name="number_of_participants" style="min-width: 150px; width:50%;" class="form-control @error('number_of_participants') is-invalid @enderror" value="{{ old('number_of_people') }}">
             </div>
 
