@@ -28,7 +28,7 @@ class StorePracticalTrainingRequest extends FormRequest
             'application_start_date' => ['required', 'date'],
             'application_end_date' => ['required', 'date', 'after_or_equal:application_start_date'],
             'practical_trainings_start_date' => ['required', 'date'],
-            'practical_trainings_end_date' => ['required', 'date', 'after_or_equal:practical_trainings_start_date'],
+            'practical_trainings_end_date' => ['required', 'date', 'after_or_equal:practical_trainings_start_date', 'after_or_equal:application_end_date'],
         ];
     }
 
@@ -56,7 +56,7 @@ class StorePracticalTrainingRequest extends FormRequest
             'application_end_date.after_or_equal' => '募集終了日時は募集開始日以降の日付を選択してください。',
             'practical_trainings_start_date.required' => '実習開始日は必ず入力してください。',
             'practical_trainings_end_date.required' => '実習終了日は必ず入力してください。',
-            'practical_trainings_end_date.after_or_equal' => '実習終了日時は実習開始日以降の日付を選択してください。',
+            'practical_trainings_end_date.after_or_equal' => '実習終了日時は実習開始日と募集期間終了時以降の日付を選択してください。',
         ];
     }
 }

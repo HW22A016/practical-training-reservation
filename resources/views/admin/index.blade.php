@@ -7,7 +7,7 @@
 </head>
 
 <body>
-    <x-navbar />
+    <x-admin-navbar />
     <div class="d-flex align-items-center mt-1 mb-5">
          <h1 class="ms-2">実習一覧</h1>
         <a href="{{ route('index') }}" class="btn btn-light border ms-auto me-3">ゲスト</a>

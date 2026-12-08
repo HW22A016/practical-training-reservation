@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-md bg-light" data-bs-theme="">
     <div class="container-fluid d-flex align-items-baseline">
-        <a class="navbar-brand" href="{{ route('index') }}">実習予約アプリ</a>
+        <a class="navbar-brand" href="{{ route('admin.dashboard') }}">実習予約アプリ</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="ナビゲーションの切替">
         <span class="navbar-toggler-icon"></span>
         </button>

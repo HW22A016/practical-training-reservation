@@ -7,6 +7,7 @@
 </head>
 
 <body>
+    <x-admin-navbar />
     <div>
         <h1>カレンダー</h1>
 

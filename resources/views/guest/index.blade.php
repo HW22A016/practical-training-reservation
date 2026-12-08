@@ -7,9 +7,9 @@
 </head>
 
 <body>
-   
+    <x-guest-navbar />
 
-    <div class="d-flex mt-1 mb-5">
+    <div class="d-flex align-items-center mt-1 mb-5">
          <h1 class="ms-2">実習一覧</h1>
         <a href="{{ route('admin.dashboard') }}" class="btn btn-light border ms-auto me-3">管理者</a>
     </div>

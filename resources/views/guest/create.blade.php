@@ -7,6 +7,7 @@
 </head>
 
 <body>
+    <x-guest-navbar />
     <div class="d-flex align-items-center mt-1 mb-5">
          <h1 class="ms-2">{{ $practicalTraining->title }}の登録</h1>
         <a href="{{ route('index') }}" class="btn btn-light border ms-auto me-3">ゲスト</a>
@@ -24,19 +25,23 @@
                 <div class="text-danger mt-1">{{ $message }}</div>
             @enderror
 
-            <div>
+            <div class="d-flex flex-wrap">
                 @foreach($free as $item)
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                        <input type="checkbox" name="dates[]" value="{{ $item['date'] }}">
-                        <p class="mb-0">{{ \Carbon\Carbon::parse($item['date'])->format('Y年m月d日') }}</p>
-                    </div>
-                    <div class="ms-5">
-                        <p>参加者</p>
-                        @forelse($item['names'] as $name)
-                            <p>{{ $name }}</p>
-                        @empty
-                            <p>登録者なし</p>
-                        @endforelse
+                    <div class="card d-flex flex-column text-center mx-2 mb-4">
+                        <div class="mx-4 my-2">
+                            <div class="mb-3">
+                                <input type="checkbox" name="dates[]" style="width: 20px; height: 20px;" value="{{ $item['date'] }}">
+                                <p class="mb-0">{{ \Carbon\Carbon::parse($item['date'])->format('Y年m月d日') }}</p>
+                            </div>
+                            <div>
+                                <p class="mb-2">参加者</p>
+                                @forelse($item['names'] as $name)
+                                    <p class="mb-1">{{ $name }}</p>
+                                @empty
+                                    <p>登録者なし</p>
+                                @endforelse
+                            </div>
+                        </div>
                     </div>
                 @endforeach
             </div>

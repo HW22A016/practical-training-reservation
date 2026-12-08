@@ -43,7 +43,7 @@ class StoreparticipantsRequest extends FormRequest
         return [
             'name.required' => '名前は必ず入力してください。',
             'name.max' => '名前は255文字以内で入力してください。',
-            'dates.required' => '日付を1つ以上選択してください',
+            'dates.required' => '参加する日付を1つ以上選択してください',
         ];
     }
 }

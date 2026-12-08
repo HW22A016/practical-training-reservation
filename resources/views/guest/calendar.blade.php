@@ -7,6 +7,7 @@
 </head>
 
 <body>
+    <x-guest-navbar />
     <div>
         <h1>{{ $practicalTraining->title }}カレンダー</h1>
         <div class="d-flex">
@@ -34,23 +35,23 @@
 
                 eventContent: function(arg)
                 {
-                    var title = arg.event.title;
                     var message = arg.event.extendedProps.message ?? '';
+                    var namesText = "";
+                    var messageClass = "";
                     if(message === "満員")
                     {
-                        var names = [];
+                        messageClass = "text-warning";
                     }
                     else
                     {
                         var names = arg.event.extendedProps.names ?? [];
-                        var namesText = names.join('\n');
+                        namesText = names.join('<br>');
                     }
 
                     return {
-                        html: '<div>' +
-                            '<div>' + title + '</div>' +
+                        html: '<div class="text-center">' +
                             '<div>' + namesText + '</div>' +
-                            '<div>' + message + '</div>' +
+                            '<div class="' + messageClass + '">' + message + '</div>' +
                             '</div>'
                     };
                 }

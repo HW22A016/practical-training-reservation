@@ -52,7 +52,7 @@ class GuestController extends Controller
 
             $numPeople = count($names);
 
-            if($numPeople <= $limitPeople)
+            if($numPeople < $limitPeople)
             {
                 $free[] = [
                     'date' => $dateStr,
