@@ -9,7 +9,7 @@
 <body>
     <x-admin-navbar />
     <div>
-        <h1>カレンダー</h1>
+        <h1>{{ $practicalTraining->title }}カレンダー</h1>
 
         <div id="calendar"></div>
     </div>

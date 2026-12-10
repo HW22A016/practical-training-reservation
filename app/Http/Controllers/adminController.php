@@ -7,6 +7,7 @@ use App\Models\PracticalTraining;
 use App\Models\PracticalTrainingDate;
 use App\Http\Requests\StorePracticalTrainingRequest;
 use Carbon\Carbon;
+use Carbon\CarbonPeriod;
 
 class adminController extends Controller
 {
@@ -33,7 +34,7 @@ class adminController extends Controller
         return redirect('/');
     }
 
-    public function calendar()
+    public function allCalendar()
     {
         $practicalTrainingDate = PracticalTrainingDate::with(['practicalTraining', 'participant'])->get();
 
@@ -71,6 +72,44 @@ class adminController extends Controller
                 ];
             }
         }
-        return view('admin.calendar', compact('events'));
+        return view('admin.allCalendar', compact('events'));
+    }
+
+    public function calendar(PracticalTraining $practicalTraining)
+    {
+        // 紐づく関連データを読み込む
+        $practicalTraining->load('PracticalTrainingDate.participant');
+
+        // 日付ごとの配列を作成
+        $groupedDates = $practicalTraining->PracticalTrainingDate->groupBy(function ($item) {
+            return Carbon::parse($item->training_date)->format('Y-m-d');
+        });
+
+        // 開始日～終了日までの期間の配列を作成
+        $period = CarbonPeriod::create($practicalTraining->practical_trainings_start_date, $practicalTraining->practical_trainings_end_date);
+        $events = [];
+
+        foreach($period as $date)
+        {
+            $dateStr = $date->format('Y-m-d');
+
+            // groupedDatesから指定した日付のデータを取り出す、なかったら空のコレクション
+            $records = $groupedDates->get($dateStr, collect());
+
+            $names = $records->pluck('participant.name')->values()->all();
+
+            if(empty($names))
+            {
+                continue;
+            }
+
+            $events[] = [
+                'start' => $dateStr,
+                'extendedProps' => [
+                    'names' => $names,
+                ]
+            ];
+        }
+        return view('admin.calendar', compact('practicalTraining', 'events'));
     }
 }

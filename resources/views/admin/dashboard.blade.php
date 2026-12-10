@@ -17,7 +17,7 @@
     </div>
 
     <div>
-        <a href="{{ route('admin.calendar') }}" class="btn btn-light border mb-3">カレンダー</a>
+        <a href="{{ route('admin.allCalendar') }}" class="btn btn-light border mb-3">カレンダー</a>
     </div>
 
     <div>

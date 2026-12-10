@@ -22,6 +22,8 @@ Route::get('/admin/create', [AdminController::class, 'create'])->name('admin.cre
 
 Route::post('/admin/store', [AdminController::class, 'store'])->name('admin.store');
 
-Route::get('/admin/calendar', [AdminController::class, 'calendar'])->name('admin.calendar');
+Route::get('/admin/allCalendar', [AdminController::class, 'allCalendar'])->name('admin.allCalendar');
+
+Route::get('/admin/calendar/{practicalTraining}', [AdminController::class, 'calendar'])->name('admin.calendar');
 
 Route::get('/admin/index', [AdminController::class, 'index'])->name('admin.index');

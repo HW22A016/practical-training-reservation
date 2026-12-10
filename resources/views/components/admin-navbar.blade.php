@@ -14,7 +14,7 @@
                     <a class="nav-link" href="{{ route('admin.create') }}">実習登録</a>
                 </li>
                 <li class="nav-item ms-3">
-                    <a class="nav-link" href="#">カレンダー</a>
+                    <a class="nav-link" href="{{ route('admin.allCalendar') }}">カレンダー</a>
                 </li>
                 <li class="nav-item ms-3">
                     <a class="nav-link" href="{{ route('admin.index') }}">実習一覧</a>
