@@ -28,6 +28,21 @@
             var calendar = new FullCalendar.Calendar(calendarEl, {
                 locale: 'ja',
                 initialView: 'dayGridMonth',
+                events: @json($events),
+
+                eventContent: function(arg)
+                {
+                    var title = arg.event.extendedProps.title ?? [];
+                    var names = arg.event.extendedProps.names ?? [];
+                    var namesText = names.join('<br>');
+
+                    return {
+                        html: '<div class="text-center">' +
+                            '<div>' + title + '</div>' +
+                            '<div>' + namesText + '</div>' +
+                            '</div>'
+                    };
+                }
             });
             calendar.render();
         });

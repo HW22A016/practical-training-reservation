@@ -113,7 +113,7 @@ class GuestController extends Controller
             $reserved = $records->filter(fn ($r) => $r->participant !== null);
 
             // 名前だけの配列を作成
-            $names = $reserved->pluck('participant.name')->filter()->values()->all();
+            $names = $reserved->pluck('participant.name')->values()->all();
 
             $numPeople = count($names);
 
@@ -132,7 +132,6 @@ class GuestController extends Controller
                 'extendedProps' => [
                     'names' => $names,
                     'message' => $message,
-
                 ],
             ];
         }
