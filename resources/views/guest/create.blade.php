@@ -30,7 +30,7 @@
                     <div class="card d-flex flex-column text-center mx-2 mb-4">
                         <div class="mx-4 my-2">
                             <div class="mb-3">
-                                <input type="checkbox" name="dates[]" style="width: 20px; height: 20px;" value="{{ $item['date'] }}">
+                                <input type="checkbox" name="dates[]" style="width: 20px; height: 20px;" value="{{ $item['date'] }}" @checked(in_array($item['date'], old('dates', []), true))>
                                 <p class="mb-0">{{ \Carbon\Carbon::parse($item['date'])->format('Y年m月d日') }}</p>
                             </div>
                             <div>
