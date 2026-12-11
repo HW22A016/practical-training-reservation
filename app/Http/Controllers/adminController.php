@@ -8,6 +8,7 @@ use App\Models\PracticalTrainingDate;
 use App\Http\Requests\StorePracticalTrainingRequest;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
+use DateTimeImmutable;
 
 class adminController extends Controller
 {
@@ -32,6 +33,122 @@ class adminController extends Controller
         $validated = $request->validated();
         PracticalTraining::create($validated);
         return redirect('/');
+    }
+
+    public function edit(PracticalTraining $practicalTraining)
+    {
+        return view('admin.edit', compact('practicalTraining'));
+    }
+
+    public function update(PracticalTraining $practicalTraining, StorePracticalTrainingRequest $request)
+    {
+        $validated = $request->validated();
+
+        // 人数が超える日付を取得
+        $overParticipantList = $this->findOverParticipant($practicalTraining, $validated['number_of_participants']);
+
+        if(!empty($overParticipantList))
+        {
+            $overParticipantText = $this->formatJapaneseDates($overParticipantList);
+            return back()
+                ->withInput()   // 入力データを保持したまま戻す
+                ->withErrors([
+                    'number_of_participants' => "{$overParticipantText}の予約人数が超えるため、変更できません",
+                ]);
+        }
+
+        
+        // 編集後の実習開始日と最終日を取得
+        $startDate = Carbon::parse($validated['practical_trainings_start_date'])->toDateString();
+        $endDate = Carbon::parse($validated['practical_trainings_end_date'])->toDateString();
+
+        $outsideReservedDateList = $this->findOutsideReservedDates($practicalTraining, $startDate, $endDate);
+
+        if(!empty($outsideReservedDateList))
+        {
+            $outsideReservedDateText = $this->formatJapaneseDates($outsideReservedDateList);
+            return back()
+                ->withInput()   // 入力データを保持したまま戻す
+                ->withErrors([
+                    'practical_trainings_start_date' => "{$outsideReservedDateText}に予約が入っているため、変更できません。",
+                    'practical_trainings_end_date' => "{$outsideReservedDateText}に予約が入っているため、変更できません。"
+                ]);
+        }
+
+        $practicalTraining->update($validated);
+        
+        return redirect()->route('admin.index');
+    }
+
+    // 人数を超える日付を配列で返す
+    private function findOverParticipant(PracticalTraining $practicalTraining, int $maxParticipant): array
+    {
+        // 日付ごとの配列を作成
+        $groupedDates = $practicalTraining->PracticalTrainingDate->groupBy(function ($item) {
+            return Carbon::parse($item->training_date)->format('Y-m-d');
+        });
+
+        $overParticipantList = [];
+
+        // 人数が超える日付を取得
+        foreach($groupedDates as $date)
+        {
+            // 日付の取得
+            $dateStr = $date[0]->training_date->format('Y-m-d');
+
+            $numParticipantsDay = count($date);
+
+            if($maxParticipant < $numParticipantsDay)
+            {
+                $overParticipantList[] = $dateStr;
+            }
+        }
+
+        sort($overParticipantList);
+
+        return $overParticipantList;
+    }
+
+    private function findOutsideReservedDates(PracticalTraining $practicalTraining, string $startDate, string $endDate): array
+    {
+        // 編集後の期間範囲外の予約を取得
+        $outsideReservedRecords = $practicalTraining->PracticalTrainingDate()
+        ->where(function ($query) use ($startDate, $endDate)
+        {
+            $query->whereDate('training_date', '<', $startDate)->orWhereDate('training_date', '>', $endDate);
+        })
+        ->whereHas('participant')
+        ->orderBy('training_date')
+        ->get();
+        
+        // 日付ごとの配列を作成
+        $groupedDates = $outsideReservedRecords->groupBy(function ($item) {
+            return Carbon::parse($item->training_date)->format('Y-m-d');
+        });
+
+        $outsideReservedDateList = [];
+
+        // 範囲外の予約があれば
+        foreach($groupedDates as $date)
+        {
+            // 日付の取得
+            $dateStr = $date[0]->training_date->format('Y-m-d');
+
+            $outsideReservedDateList[] = $dateStr;
+        }
+
+        sort($outsideReservedDateList);
+
+        return $outsideReservedDateList;
+    }
+
+    // Y-m-d形式からY年m月d日形式に変更する
+    private function formatJapaneseDates(array $dates): string
+    {
+        $formattedDateList = array_map(fn($date) => (new DateTimeImmutable($date))->format('Y年m月d日'), $dates);
+        $formattedDateText = join(', ', $formattedDateList);
+
+        return $formattedDateText;
     }
 
     public function allCalendar()
