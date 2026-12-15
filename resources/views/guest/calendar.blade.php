@@ -8,10 +8,13 @@
 
 <body>
     <x-guest-navbar />
+    <div class="d-flex align-items-center mt-1 mb-3">
+         <h1 class="mb-0 ms-2">{{ $practicalTraining->title }}カレンダー</h1>
+        <a href="{{ route('admin.dashboard') }}" class="btn btn-light border ms-auto me-3">管理者</a>
+    </div>
     <div>
-        <h1>{{ $practicalTraining->title }}カレンダー</h1>
         <div class="d-flex">
-            <a href="{{ route('create', $practicalTraining) }}" class="btn btn-info border mx-auto">予約する</a>
+            <a href="{{ route('create', $practicalTraining) }}" class="btn btn-info border mx-auto mb-2">予約する</a>
         </div>
 
         <div id="calendar"></div>

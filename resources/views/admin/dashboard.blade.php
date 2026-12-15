@@ -9,7 +9,7 @@
 <body>
     <x-admin-navbar />
     <div class="d-flex align-items-center mt-1 mb-5">
-         <h1 class="ms-2">管理者画面</h1>
+         <h1 class="mb-0 ms-2">管理者画面</h1>
         <a href="{{ route('index') }}" class="btn btn-light border ms-auto me-3">ゲスト</a>
     </div>
     <div>
