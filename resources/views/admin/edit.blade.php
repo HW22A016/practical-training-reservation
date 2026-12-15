@@ -13,7 +13,7 @@
         <a href="{{ route('index') }}" class="btn btn-light border ms-auto me-3">ゲスト</a>
     </div>
 
-    <form action="{{ route('admin.update', $practicalTraining) }}" method="POST">
+    <form id="practicalTrainingUpdate" action="{{ route('admin.update', $practicalTraining) }}" method="POST">
         @csrf
         @method('PUT')
 
@@ -74,9 +74,24 @@
                 <div class="text-danger mt-1">{{ $message }}</div>
             @enderror
         </div>
-
-        <button type="submit" class="btn btn-primary">更新</button>
     </form>
+
+    <form id="practicalTrainingDelete" action="{{ route('admin.practicalTrainingDestroy', $practicalTraining) }}" method="POST">
+        @csrf
+        @method('delete')
+    </form>
+    
+    <div>
+        <button type="submit" form="practicalTrainingDelete" class="btn btn-danger" onclick='return confirm("{{ $practicalTraining->title }}を削除しますか?")'>削除</button>
+        <button type="submit" form="practicalTrainingUpdate" class="btn btn-primary">更新</button>
+    </div>
+
+    <form action="{{ route('admin.practicalTrainingDestroy', $practicalTraining) }}" method="POST">
+        @csrf
+        @method('delete')
+
+    </form>
+
 </body>
 
 </html>

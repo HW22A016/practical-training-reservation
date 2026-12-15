@@ -22,6 +22,8 @@ Route::get('/admin/create', [AdminController::class, 'create'])->name('admin.cre
 
 Route::post('/admin/store', [AdminController::class, 'store'])->name('admin.store');
 
+Route::delete('/admin/practicalTraining/{practicalTraining}/delete', [AdminController::class, 'practicalTrainingDestroy'])->name('admin.practicalTrainingDestroy');
+
 Route::get('/admin/edit/{practicalTraining}', [AdminController::class, 'edit'])->name('admin.edit');
 
 Route::put('/admin/update/{practicalTraining}', [AdminController::class, 'update'])->name('admin.update');

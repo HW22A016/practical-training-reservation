@@ -38,6 +38,13 @@ class adminController extends Controller
         return redirect('/');
     }
 
+    public function practicalTrainingDestroy(PracticalTraining $practicalTraining)
+    {
+        $practicalTraining->delete();
+
+        return redirect()->route('admin.index');
+    }
+
     public function edit(PracticalTraining $practicalTraining)
     {
         return view('admin.edit', compact('practicalTraining'));
