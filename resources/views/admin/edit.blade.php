@@ -66,13 +66,19 @@
                 <span>まで</span>
             </div>
 
-            @error('practical_trainings_start_date')
+            <!-- @error('practical_trainings_start_date')
                 <div class="text-danger mt-1">{{ $message }}</div>
             @enderror
 
             @error('practical_trainings_end_date')
                 <div class="text-danger mt-1">{{ $message }}</div>
-            @enderror
+            @enderror -->
+
+            @if($errors->has('practical_trainings_start_date') || $errors->has('practical_trainings_end_date'))
+                <div class="text-danger mt-1">
+                    {{ $errors->first('practical_trainings_start_date') ?: $errors->first('practical_trainings_end_date') }}
+                </div>
+            @endif
         </div>
     </form>
 

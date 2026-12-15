@@ -10,6 +10,7 @@ use App\Http\Requests\StorePracticalTrainingRequest;
 use App\Http\Requests\DestroyParticipantRequest;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
+use DateTime;
 use DateTimeImmutable;
 use Illuminate\Support\Facades\DB;
 
@@ -57,6 +58,7 @@ class adminController extends Controller
         // 人数が超える日付を取得
         $overParticipantList = $this->findOverParticipant($practicalTraining, $validated['number_of_participants']);
 
+        // 予約人数が超える日がある時エラーメッセージを返す
         if(!empty($overParticipantList))
         {
             $overParticipantText = $this->formatJapaneseDates($overParticipantList);
@@ -77,12 +79,23 @@ class adminController extends Controller
         if(!empty($outsideReservedDateList))
         {
             $outsideReservedDateText = $this->formatJapaneseDates($outsideReservedDateList);
+
+            $errorMessage = [];
+
+            // エラー時の入力ボックスに出る!マークを片方ずつ判定
+            if(new DateTime(array_first($outsideReservedDateList)) < new DateTime($startDate))
+            {
+                $errorMessage['practical_trainings_start_date'] = "{$outsideReservedDateText}に予約が入っているため、変更できません。";
+            }
+
+            if(new DateTime($endDate) < new DateTime(array_last($outsideReservedDateList)))
+            {
+                $errorMessage['practical_trainings_end_date'] = "{$outsideReservedDateText}に予約が入っているため、変更できません。";
+            }
+            
             return back()
                 ->withInput()   // 入力データを保持したまま戻す
-                ->withErrors([
-                    'practical_trainings_start_date' => "{$outsideReservedDateText}に予約が入っているため、変更できません。",
-                    'practical_trainings_end_date' => "{$outsideReservedDateText}に予約が入っているため、変更できません。"
-                ]);
+                ->withErrors($errorMessage);
         }
 
         $practicalTraining->update($validated);
