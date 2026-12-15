@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Participant extends Model
 {
     protected $fillable = [
+        'practical_training_id',
         'name',
     ];
 

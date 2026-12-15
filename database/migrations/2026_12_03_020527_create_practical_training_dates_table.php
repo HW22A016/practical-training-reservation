@@ -15,8 +15,7 @@ return new class extends Migration
             $table->id();
             // practical_trainingのidを結ぶ　親が消えたら自動で削除
             $table->foreignId('practical_training_id')->constrained('practical_trainings')->cascadeOnDelete();
-            // 参加者が削除されたときnullを割り当てる
-            $table->foreignId('participant_id')->nullable()->constrained('participants')->nullOnDelete();
+            $table->foreignId('participant_id')->constrained('participants')->cascadeOnDelete();
             $table->date('training_date');
             $table->timestamps();
 

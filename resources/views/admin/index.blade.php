@@ -24,7 +24,7 @@
                     <p class="card-text">{{ $practicalTraining->practical_trainings_start_date?->format('Y年m月d日') }} ~ {{ $practicalTraining->practical_trainings_end_date?->format('Y年m月d日') }}まで</p>
                     <a href="{{ route('admin.calendar', $practicalTraining) }}" class="btn btn-light border">カレンダー</a>
                     <a href="{{ route('admin.edit', $practicalTraining) }}" class="btn btn-light border">編集</a>
-                    <a href="#" class="btn btn-light border">参加取り消し</a>
+                    <a href="{{ route('admin.cancel', $practicalTraining) }}" class="btn btn-light border">参加取り消し</a>
                 </div>
             </div>
         </div>

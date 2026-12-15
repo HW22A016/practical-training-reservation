@@ -4,11 +4,14 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\PracticalTraining;
+use App\Models\Participant;
 use App\Models\PracticalTrainingDate;
 use App\Http\Requests\StorePracticalTrainingRequest;
+use App\Http\Requests\DestroyParticipantRequest;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use DateTimeImmutable;
+use Illuminate\Support\Facades\DB;
 
 class adminController extends Controller
 {
@@ -149,6 +152,55 @@ class adminController extends Controller
         $formattedDateText = join(', ', $formattedDateList);
 
         return $formattedDateText;
+    }
+
+    public function cancel(PracticalTraining $practicalTraining)
+    {
+        $practicalTraining->load('PracticalTrainingDate.participant');
+
+        // 日付ごとの配列を作成
+        $groupedDates = $practicalTraining->PracticalTrainingDate->groupBy(function ($item) {
+            return Carbon::parse($item->training_date)->format('Y-m-d');
+        });
+
+        // 開始日～終了日までの期間の配列を作成
+        $period = CarbonPeriod::create($practicalTraining->practical_trainings_start_date, $practicalTraining->practical_trainings_end_date);
+
+        $events = [];
+
+        foreach($period as $date)
+        {
+            $dateStr = $date->format('Y-m-d');
+
+            // groupedDatesから指定した日付のデータを取り出す、なかったら空のコレクション
+            $record = $groupedDates->get($dateStr, collect());
+
+            if($record->isEmpty())
+            {
+                continue;
+            }
+
+            $events[] = $record;
+        }
+
+        return view('admin.cancel', compact('practicalTraining', 'events'));
+    }
+
+    public function participantDestroy(DestroyParticipantRequest $request)
+    {
+        $validated = $request->validated();
+        $participantIds = $validated['participants_id'];
+        DB::transaction(function () use ($participantIds)
+        {
+            foreach($participantIds as $id)
+            {
+                $participant = Participant::find($id);
+                
+                $participant->delete();
+            }
+        });
+
+        return back();
     }
 
     public function allCalendar()

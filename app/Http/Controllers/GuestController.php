@@ -81,13 +81,14 @@ class GuestController extends Controller
     public function store(PracticalTraining $practicalTraining, StoreparticipantsRequest $request)
     {
         $validated = $request->validated();
-        
-        $participant = Participant::create([
-            'name' => $validated['name'],
-        ]);
 
         foreach($validated['dates'] as $dateStr)
         {
+            $participant = Participant::create([
+                'practical_training_id' => $practicalTraining->id,
+                'name' => $validated['name'],
+            ]);
+            
             PracticalTrainingDate::create([
                 'practical_training_id' => $practicalTraining->id,
                 'participant_id' => $participant->id,

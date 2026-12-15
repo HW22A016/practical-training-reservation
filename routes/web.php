@@ -26,6 +26,10 @@ Route::get('/admin/edit/{practicalTraining}', [AdminController::class, 'edit'])-
 
 Route::put('/admin/update/{practicalTraining}', [AdminController::class, 'update'])->name('admin.update');
 
+Route::get('/admin/cancel/{practicalTraining}', [AdminController::class, 'cancel'])->name('admin.cancel');
+
+Route::delete('/admin/participant/delete', [AdminController::class, 'participantDestroy'])->name('admin.participantDestroy');
+
 Route::get('/admin/allCalendar', [AdminController::class, 'allCalendar'])->name('admin.allCalendar');
 
 Route::get('/admin/calendar/{practicalTraining}', [AdminController::class, 'calendar'])->name('admin.calendar');
