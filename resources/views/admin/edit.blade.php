@@ -88,15 +88,9 @@
     </form>
     
     <div>
-        <button type="submit" form="practicalTrainingDelete" class="btn btn-danger" onclick='return confirm("{{ $practicalTraining->title }}を削除しますか?")'>削除</button>
+        <button type="submit" form="practicalTrainingDelete" class="btn btn-danger" onclick='return confirm("{{ $practicalTraining->title }}を削除しますか?\n(参加者がいても削除されます)")'>削除</button>
         <button type="submit" form="practicalTrainingUpdate" class="btn btn-primary">更新</button>
     </div>
-
-    <form action="{{ route('admin.practicalTrainingDestroy', $practicalTraining) }}" method="POST">
-        @csrf
-        @method('delete')
-
-    </form>
 
 </body>
 

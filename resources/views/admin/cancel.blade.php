@@ -48,7 +48,7 @@
         @error('participants_id.*')
             <div class="text-danger mb-3">{{ $message }}</div>
         @enderror
-        <button type="submit" class="btn btn-danger">削除</button>
+        <button type="submit" class="btn btn-danger" onclick='return confirm("参加者の参加を取り消ししますか?")'>削除</button>
     </form>
 </body>
 
