@@ -53,6 +53,8 @@
 
         <button type="submit" class="btn btn-primary">登録</button>
     </form>
+
+    <a href="{{ route('calendar', $practicalTraining) }}" class="btn btn-secondary border mt-3">戻る</a>
 </body>
 
 </html>

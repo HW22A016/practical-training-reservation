@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('participants', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('practical_training_id')->constrained('practical_trainings')->cascadeOnDelete();
+            $table->foreignId('practical_training_dates_id')->constrained('practical_training_dates')->cascadeOnDelete();
             $table->string('name');
             $table->timestamps();
         });

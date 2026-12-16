@@ -4,12 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PracticalTrainingDate extends Model
 {
     protected $fillable = [
         'practical_training_id',
-        'participant_id',
         'training_date',
     ];
 
@@ -22,8 +22,8 @@ class PracticalTrainingDate extends Model
         return $this->belongsTo(PracticalTraining::class);
     }
 
-    public function participant():BelongsTo
+    public function participants():HasMany
     {
-        return $this->belongsTo(Participant::class);
+        return $this->hasMany(Participant::class, 'practical_training_dates_id');
     }
 }

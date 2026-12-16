@@ -15,11 +15,10 @@ return new class extends Migration
             $table->id();
             // practical_trainingのidを結ぶ　親が消えたら自動で削除
             $table->foreignId('practical_training_id')->constrained('practical_trainings')->cascadeOnDelete();
-            $table->foreignId('participant_id')->constrained('participants')->cascadeOnDelete();
             $table->date('training_date');
             $table->timestamps();
 
-            $table->unique(['practical_training_id', 'participant_id', 'training_date'], 'unique');
+            $table->unique(['practical_training_id', 'training_date'], 'unique');
         });
     }
 

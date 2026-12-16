@@ -11,7 +11,7 @@
 </head>
 
 <body>
-    <x-guest-navbar />
+    <x-admin-navbar />
 
     <div class="d-flex align-items-center mt-1 mb-5">
          <h1 class="mb-0 ms-2">{{ $practicalTraining->title }}の参加者取り消し</h1>

@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreparticipantsRequest;
+use Illuminate\Support\Facades\DB;
 
 class GuestController extends Controller
 {
@@ -37,7 +38,7 @@ class GuestController extends Controller
     public function create(PracticalTraining $practicalTraining)
     {
         // 紐づく関連データを読み込む
-        $practicalTraining->load('PracticalTrainingDate.participant');
+        $practicalTraining->load('PracticalTrainingDate.participants');
 
         // 日付ごとの配列を作成
         $groupedDates = $practicalTraining->PracticalTrainingDate->groupBy(function ($item) {
@@ -57,12 +58,10 @@ class GuestController extends Controller
             $dateStr = $date->format('Y-m-d');
 
             // groupedDatesから指定した日付のデータを取り出す、なかったら空のコレクション
-            $records = $groupedDates->get($dateStr, collect());
-
-            $reserved = $records->filter(fn ($r) => $r->participant !== null);
+            $practicalTrainingDate = $groupedDates->get($dateStr)?->first();
 
             // 名前だけの配列を作成
-            $names = $reserved->pluck('participant.name')->filter()->values()->all();
+            $names = $practicalTrainingDate? $practicalTrainingDate->participants->pluck('name')->values()->all() : [];
 
             $numPeople = count($names);
 
@@ -82,19 +81,20 @@ class GuestController extends Controller
     {
         $validated = $request->validated();
 
-        foreach($validated['dates'] as $dateStr)
-        {
-            $participant = Participant::create([
-                'practical_training_id' => $practicalTraining->id,
-                'name' => $validated['name'],
-            ]);
-            
-            PracticalTrainingDate::create([
-                'practical_training_id' => $practicalTraining->id,
-                'participant_id' => $participant->id,
-                'training_date' => $dateStr,
-            ]);
-        }
+        DB::transaction(function () use ($practicalTraining, $validated) {
+            foreach($validated['dates'] as $dateStr)
+            {
+                $practicalTrainingDate = PracticalTrainingDate::firstOrCreate([
+                    'practical_training_id' => $practicalTraining->id,
+                    'training_date' => $dateStr,
+                ]);
+
+                Participant::create([
+                    'practical_training_dates_id' => $practicalTrainingDate->id,
+                    'name' => $validated['name'],
+                ]);
+            }
+        });
 
         return redirect()->route('calendar', $practicalTraining);
     }
@@ -104,7 +104,7 @@ class GuestController extends Controller
     public function calendar(PracticalTraining $practicalTraining)
     {
         // 紐づく関連データを読み込む
-        $practicalTraining->load('PracticalTrainingDate.participant');
+        $practicalTraining->load('PracticalTrainingDate.participants');
 
         // 日付ごとの配列を作成
         $groupedDates = $practicalTraining->PracticalTrainingDate->groupBy(function ($item) {
@@ -122,13 +122,11 @@ class GuestController extends Controller
         {
             $dateStr = $date->format('Y-m-d');
 
-            // groupedDatesから指定した日付のデータを取り出す、なかったら空のコレクション
-            $records = $groupedDates->get($dateStr, collect());
+            // groupedDatesから指定した日付のデータを取り出す
+            $practicalTrainingDate = $groupedDates->get($dateStr)?->first();
             
-            $reserved = $records->filter(fn ($r) => $r->participant !== null);
-
             // 名前だけの配列を作成
-            $names = $reserved->pluck('participant.name')->values()->all();
+            $names = $practicalTrainingDate? $practicalTrainingDate->participants->pluck('name')->values()->all() : [];
 
             $numPeople = count($names);
 

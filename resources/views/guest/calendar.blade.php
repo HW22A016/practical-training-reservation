@@ -20,6 +20,9 @@
         <div id="calendar"></div>
     </div>
 
+    <a href="{{ route('index') }}" class="btn btn-secondary border mt-3">戻る</a>
+
+
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 
 

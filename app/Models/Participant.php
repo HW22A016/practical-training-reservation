@@ -3,17 +3,17 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Participant extends Model
 {
     protected $fillable = [
-        'practical_training_id',
+        'practical_training_dates_id',
         'name',
     ];
 
-    public function practicalTrainingDates(): HasMany
+    public function practicalTrainingDate(): BelongsTo
     {
-        return $this->hasMany(PracticalTrainingDate::class);
+        return $this->belongsTo(PracticalTrainingDate::class, 'practical_training_dates_id');
     }
 }
