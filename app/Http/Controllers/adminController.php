@@ -119,7 +119,7 @@ class adminController extends Controller
             // 日付の取得
             $dateStr = $date[0]->training_date->format('Y-m-d');
 
-            $numParticipantsDay = count($date);
+            $numParticipantsDay = count($date->first()->participants);
 
             if($maxParticipant < $numParticipantsDay)
             {
@@ -140,7 +140,6 @@ class adminController extends Controller
         {
             $query->whereDate('training_date', '<', $startDate)->orWhereDate('training_date', '>', $endDate);
         })
-        ->whereHas('participants')
         ->orderBy('training_date')
         ->get();
         
