@@ -246,7 +246,7 @@ class adminController extends Controller
 
     public function allCalendar()
     {
-        $practicalTrainingDate = PracticalTrainingDate::with(['practicalTraining', 'participants'])->get();
+        $practicalTrainingDate = PracticalTrainingDate::with(['practicalTraining', 'participants'])->orderBy('training_date')->get();
 
         // 日付ごとの配列を作成
         $groupedDates = $practicalTrainingDate->groupBy(function ($data) {
@@ -255,10 +255,12 @@ class adminController extends Controller
 
         // 日付の配列の中身を実習ごとに配列を分ける
         $groupedDateAndPracticalTraining = $groupedDates->map(function ($data) {
-            return $data->groupBy('practical_training_id');
+            return $data->groupBy('practical_training_id')->sortKeys();
         });
 
         $events = [];
+        $backgroundColorList = ['#ffcabf', '#ffff80', '#d8f255', '#bfe4ff', '#ffca80', '#77d9a8', '#c9ace6'];
+        $backgroundColorNumber = 0;
 
         // 日付ごとに分かれた配列
         foreach($groupedDateAndPracticalTraining as $dateStr => $date)
@@ -271,11 +273,15 @@ class adminController extends Controller
 
                 $events[] = [
                     'start' => $dateStr,
+                    'backgroundColor' => $backgroundColorList[$backgroundColorNumber],
+                    'textColor' => '#000',
                     'extendedProps' => [
                         'title' => $practicalTrainings[0]->practicalTraining->title,
                         'names' => $names,
                     ],
                 ];
+                $backgroundColorNumber++;
+                $backgroundColorNumber %= 7;
             }
         }
         return view('admin.allCalendar', compact('events'));
