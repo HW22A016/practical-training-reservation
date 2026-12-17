@@ -10,7 +10,7 @@
     <x-guest-navbar />
     <div class="d-flex align-items-center mt-1 mb-5">
          <h1 class="mb-0 ms-2">{{ $practicalTraining->title }}の登録</h1>
-        <a href="{{ route('index') }}" class="btn btn-light border ms-auto me-3">ゲスト</a>
+        <a href="{{ route('admin.dashboard') }}" class="btn btn-light border ms-auto me-3">管理者</a>
     </div>
 
     <form action="{{ route('store', $practicalTraining) }}" method="POST">
