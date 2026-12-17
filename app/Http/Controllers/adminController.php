@@ -140,7 +140,7 @@ class adminController extends Controller
         {
             $query->whereDate('training_date', '<', $startDate)->orWhereDate('training_date', '>', $endDate);
         })
-        ->whereHas('participant')
+        ->whereHas('participants')
         ->orderBy('training_date')
         ->get();
         
@@ -176,7 +176,7 @@ class adminController extends Controller
 
     public function cancel(PracticalTraining $practicalTraining)
     {
-        $practicalTraining->load('PracticalTrainingDate.participant');
+        $practicalTraining->load('PracticalTrainingDate.participants');
 
         // 日付ごとの配列を作成
         $groupedDates = $practicalTraining->PracticalTrainingDate->groupBy(function ($item) {
@@ -202,7 +202,7 @@ class adminController extends Controller
 
             $events[] = $record;
         }
-
+        
         return view('admin.cancel', compact('practicalTraining', 'events'));
     }
 
@@ -217,6 +217,12 @@ class adminController extends Controller
                 $participant = Participant::find($id);
                 
                 $participant->delete();
+
+                $practicalTrainingDate_id = $participant->practical_training_dates_id;
+                if(!Participant::where('practical_training_dates_id', $practicalTrainingDate_id)->exists())
+                {
+                    PracticalTrainingDate::find($practicalTrainingDate_id)->delete();
+                }
             }
         });
 
@@ -225,7 +231,7 @@ class adminController extends Controller
 
     public function allCalendar()
     {
-        $practicalTrainingDate = PracticalTrainingDate::with(['practicalTraining', 'participant'])->get();
+        $practicalTrainingDate = PracticalTrainingDate::with(['practicalTraining', 'participants'])->get();
 
         // 日付ごとの配列を作成
         $groupedDates = $practicalTrainingDate->groupBy(function ($data) {
@@ -240,19 +246,15 @@ class adminController extends Controller
         $events = [];
 
         // 日付ごとに分かれた配列
-        foreach($groupedDateAndPracticalTraining as $date)
+        foreach($groupedDateAndPracticalTraining as $dateStr => $date)
         {
             // 実習ごとに分かれた配列
             foreach($date as $practicalTrainings)
             {
-                // 日付の取得
-                $dateStr = $practicalTrainings[0]->training_date->format('Y-m-d');
-
                 // 実習ごとの参加者の名前を取得
-                $names = $practicalTrainings->pluck('participant.name')->filter()->values()->all();
+                $names = $practicalTrainings->flatMap(fn ($item) => $item->participants)->pluck('name')->values()->all();
 
                 $events[] = [
-                    'title' => $practicalTrainings[0]->practicalTraining->title,
                     'start' => $dateStr,
                     'extendedProps' => [
                         'title' => $practicalTrainings[0]->practicalTraining->title,
@@ -267,7 +269,7 @@ class adminController extends Controller
     public function calendar(PracticalTraining $practicalTraining)
     {
         // 紐づく関連データを読み込む
-        $practicalTraining->load('PracticalTrainingDate.participant');
+        $practicalTraining->load('PracticalTrainingDate.participants');
 
         // 日付ごとの配列を作成
         $groupedDates = $practicalTraining->PracticalTrainingDate->groupBy(function ($item) {
@@ -282,10 +284,10 @@ class adminController extends Controller
         {
             $dateStr = $date->format('Y-m-d');
 
-            // groupedDatesから指定した日付のデータを取り出す、なかったら空のコレクション
-            $records = $groupedDates->get($dateStr, collect());
+            // groupedDatesから指定した日付のデータを取り出す
+            $practicalTrainingDate = $groupedDates->get($dateStr)?->first();
 
-            $names = $records->pluck('participant.name')->values()->all();
+            $names = $practicalTrainingDate? $practicalTrainingDate->participants->pluck('name')->values()->all() : [];
 
             if(empty($names))
             {

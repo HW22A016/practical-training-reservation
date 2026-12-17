@@ -17,39 +17,46 @@
          <h1 class="mb-0 ms-2">{{ $practicalTraining->title }}の参加者取り消し</h1>
         <a href="{{ route('index') }}" class="btn btn-light border ms-auto me-3">ゲスト</a>
     </div>
-    
-    <form action="{{ route('admin.participantDestroy', $practicalTraining) }}" method="POST">
-        @csrf
-        @method('DELETE')
-        <div class="d-flex flex-wrap">
-            @foreach($events as $practicalTrainingDates)
-                <div class="card d-flex flex-column text-center mx-2 mb-4">
-                    <div class="mx-4 my-2">
-                        <div class="mb-3">
-                            <p class="mb-0">{{ \Carbon\Carbon::parse($practicalTrainingDates[0]->training_date)->format('Y年m月d日') }}</p>
-                        </div>
-                        <div>
-                            <p class="mb-2">参加者</p>
-                            @foreach($practicalTrainingDates as $practicalTrainingDate)
-                                <div class="d-flex justify-content-center align-items-center">
-                                    <input type="checkbox" name="participants_id[]" style="width: 16px; height: 16px;" value="{{ $practicalTrainingDate->participant_id }}" @checked(in_array((string) $practicalTrainingDate->participant_id, old('participants_id', []), true))>
-                                    <p class="ms-2 mb-0">{{ $practicalTrainingDate->participant->name }}</p>
-                                </div>
-                            @endforeach
+
+    @if(empty($events))
+        <h3 class="ms-2">まだ登録されていません</h3>
+
+    @else
+        <form action="{{ route('admin.participantDestroy', $practicalTraining) }}" method="POST">
+            @csrf
+            @method('DELETE')
+            <div class="d-flex flex-wrap">
+                @foreach($events as $practicalTrainingDates)
+                    <div class="card d-flex flex-column text-center mx-2 mb-4">
+                        <div class="mx-4 my-2">
+                            <div class="mb-3">
+                                <p class="mb-0">{{ \Carbon\Carbon::parse($practicalTrainingDates[0]->training_date)->format('Y年m月d日') }}</p>
+                            </div>
+                            <div>
+                                <p class="mb-2">参加者</p>
+                                @foreach($practicalTrainingDates as $practicalTrainingDate)
+                                    @foreach($practicalTrainingDate->participants as $participant)
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            <input type="checkbox" name="participants_id[]" style="width: 16px; height: 16px;" value="{{ $participant->id }}" @checked(in_array((string) $practicalTrainingDate->participant_id, old('participants_id', []), true))>
+                                            <p class="ms-2 mb-0">{{ $participant->name }}</p>
+                                        </div>
+                                    @endforeach
+                                @endforeach
+                            </div>
                         </div>
                     </div>
-                </div>
-            @endforeach
-        </div>
-        @error('participants_id')
-            <div class="text-danger mb-3">{{ $message }}</div>
-        @enderror
+                @endforeach
+            </div>
+            @error('participants_id')
+                <div class="text-danger mb-3">{{ $message }}</div>
+            @enderror
 
-        @error('participants_id.*')
-            <div class="text-danger mb-3">{{ $message }}</div>
-        @enderror
-        <button type="submit" class="btn btn-danger" onclick='return confirm("参加者の参加を取り消ししますか?")'>削除</button>
-    </form>
+            @error('participants_id.*')
+                <div class="text-danger mb-3">{{ $message }}</div>
+            @enderror
+            <button type="submit" class="btn btn-danger" onclick='return confirm("参加者の参加を取り消ししますか?")'>削除</button>
+        </form>
+    @endif
 </body>
 
 </html>

@@ -24,7 +24,7 @@ class DestroyParticipantRequest extends FormRequest
     {
         return [
             'participants_id' => ['required', 'array', 'min:1'],
-            'participants_id.*' => ['required', 'integer', 'exists:practical_training_dates,id'],
+            'participants_id.*' => ['required', 'integer', 'exists:participants,id'],
         ];
     }
 
