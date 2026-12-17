@@ -13,6 +13,16 @@
         <a href="{{ route('index') }}" class="btn btn-light border ms-auto me-3">ゲスト</a>
     </div>
 
+    <div class="d-flex justify-content-center mb-3">
+        <form method="GET" action="{{ route('admin.index') }}">
+            <select name="sort" class="form-select w-auto" onchange="this.form.submit()">
+                <option value="desc" @selected(($sort ?? 'desc') === 'desc')>新しい順</option>
+                <option value="asc" @selected(($sort ?? '') === 'asc')>古い順</option>
+                <option value="deadline" @selected(($sort ?? '') === 'deadline')>期限順</option>
+            </select>
+        </form>
+    </div>
+
     @forelse($practicalTrainings as $practicalTraining)
         <div class="d-flex justify-content-center mb-3">
             <div class="card text-center" style="width:20rem;">

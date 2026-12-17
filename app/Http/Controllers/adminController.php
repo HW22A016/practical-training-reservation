@@ -21,10 +21,26 @@ class adminController extends Controller
         return view('admin.dashboard');
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $practicalTrainings = PracticalTraining::all();
-        return view('admin.index', compact('practicalTrainings'));
+        // "Y-m-d"で出力される
+        $today = now()->toDateString();
+
+        // urlにsortがついていない時第二引数を初期値とする
+        $sort = $request->query('sort', 'desc');
+
+        $query = PracticalTraining::query()->whereDate('application_start_date', '<=', $today)->whereDate('application_end_date', '>=', $today);
+
+        match($sort)
+        {
+            'desc' => $query->orderBy('created_at', 'desc'),
+            'asc' => $query->orderBy('created_at', 'asc'),
+            default => $query->orderBy('application_end_date', 'asc'),
+        };
+
+        $practicalTrainings = $query->orderBy('id', 'desc')->get();
+
+        return view('admin.index', compact('practicalTrainings', 'sort'));
     }
 
     public function create()
