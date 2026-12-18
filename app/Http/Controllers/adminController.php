@@ -260,28 +260,25 @@ class adminController extends Controller
 
         $events = [];
         $backgroundColorList = ['#ffcabf', '#ffff80', '#d8f255', '#bfe4ff', '#ffca80', '#77d9a8', '#c9ace6'];
-        $backgroundColorNumber = 0;
 
         // 日付ごとに分かれた配列
         foreach($groupedDateAndPracticalTraining as $dateStr => $date)
         {
             // 実習ごとに分かれた配列
-            foreach($date as $practicalTrainings)
+            foreach($date as $practicalTraining)
             {
                 // 実習ごとの参加者の名前を取得
-                $names = $practicalTrainings->flatMap(fn ($item) => $item->participants)->pluck('name')->values()->all();
+                $names = $practicalTraining->flatMap(fn ($item) => $item->participants)->pluck('name')->values()->all();
 
                 $events[] = [
                     'start' => $dateStr,
-                    'backgroundColor' => $backgroundColorList[$backgroundColorNumber],
+                    'backgroundColor' => $backgroundColorList[$practicalTraining[0]->practical_training_id % 7],
                     'textColor' => '#000',
                     'extendedProps' => [
-                        'title' => $practicalTrainings[0]->practicalTraining->title,
+                        'title' => $practicalTraining[0]->practicalTraining->title,
                         'names' => $names,
                     ],
                 ];
-                $backgroundColorNumber++;
-                $backgroundColorNumber %= 7;
             }
         }
         return view('admin.allCalendar', compact('events'));
