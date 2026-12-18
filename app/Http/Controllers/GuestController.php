@@ -130,8 +130,13 @@ class GuestController extends Controller
 
             $numPeople = count($names);
 
+            $backgroundColor = null;
+            $textColor = null;
+
             if($limitPeople <= $numPeople)
             {
+                $backgroundColor = '#aaa';
+                $textColor = '#f00';
                 $message = "満員";
             }
             else
@@ -142,6 +147,8 @@ class GuestController extends Controller
 
             $events[] = [
                 'start' => $dateStr,
+                'backgroundColor' => $backgroundColor,
+                'textColor' => $textColor,
                 'extendedProps' => [
                     'names' => $names,
                     'message' => $message,

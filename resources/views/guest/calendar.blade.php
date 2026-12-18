@@ -44,11 +44,7 @@
                     var message = arg.event.extendedProps.message ?? '';
                     var namesText = "";
                     var messageClass = "";
-                    if(message === "満員")
-                    {
-                        messageClass = "text-warning";
-                    }
-                    else
+                    if(message !== "満員")
                     {
                         var names = arg.event.extendedProps.names ?? [];
                         namesText = names.join('<br>');
@@ -57,7 +53,7 @@
                     return {
                         html: '<div class="text-center">' +
                             '<div>' + namesText + '</div>' +
-                            '<div class="' + messageClass + '">' + message + '</div>' +
+                            '<div>' + message + '</div>' +
                             '</div>'
                     };
                 }
